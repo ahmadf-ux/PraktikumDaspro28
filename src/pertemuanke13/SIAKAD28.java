@@ -5,7 +5,11 @@ import java.util.Scanner;
 public class SIAKAD28 {
     public static void main(String[] args) {
         Scanner fauzi = new Scanner(System.in);
-        int nilai [][] = new int[4][3];
+        System.out.print("Masukkan jumlah Mahasiswanya: ");
+        int jumlahMhs = fauzi.nextInt();
+        System.out.print("Masukkan jumlah Mata kuliahnya: ");
+        int jumlahMataKuliah = fauzi.nextInt();
+        int nilai [][] = new int[jumlahMhs][jumlahMataKuliah];
 
         for (int i = 0; i < nilai.length; i++) {
             System.out.println("Input nilai mahasiswa ke-" + (i+1));
