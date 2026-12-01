@@ -33,8 +33,12 @@ public class BioskopWithScanner28 {
                             fauzi.nextLine();
                             if ((baris < 1 || baris > 4) || (kolom < 1 || kolom > 2)) {
                                 System.out.println("Nomor baris atau nomor kolom tidak tersedia! Silahkan input ulang! ");
+                            } else if (penonton[baris -1][kolom -1] != null) {
+                                System.out.println("Baris dan kolom sudah terisi, silahkan memilih baris dan kolom yang lain!");
+                            } else {
+                                break;
                             }
-                        } while ((baris < 1 || baris > 4) || (kolom < 1 || kolom > 2));
+                        } while (true);
                         penonton[baris - 1][kolom - 1] = nama;
 
                         System.out.print("Input penonton lainnya? (y/n): ");
