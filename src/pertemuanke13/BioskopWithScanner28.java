@@ -1,5 +1,7 @@
 package pertemuanke13;
+
 import java.util.Scanner;
+
 public class BioskopWithScanner28 {
 
     public static void main(String[] args) {
@@ -33,7 +35,7 @@ public class BioskopWithScanner28 {
                             fauzi.nextLine();
                             if ((baris < 1 || baris > 4) || (kolom < 1 || kolom > 2)) {
                                 System.out.println("Nomor baris atau nomor kolom tidak tersedia! Silahkan input ulang! ");
-                            } else if (penonton[baris -1][kolom -1] != null) {
+                            } else if (penonton[baris - 1][kolom - 1] != null) {
                                 System.out.println("Baris dan kolom sudah terisi, silahkan memilih baris dan kolom yang lain!");
                             } else {
                                 break;
@@ -53,7 +55,18 @@ public class BioskopWithScanner28 {
                     System.out.println();
                     System.out.println("==================== DATA PENONTON ===================");
                     for (int i = 0; i < penonton.length; i++) {
-                        System.out.println("Penonton baris ke-" + (i + 1) + ": " + String.join(",", penonton[i]));
+                        System.out.print("Penonton baris ke" + (i + 1) + ": ");
+                        for (int j = 0; j < penonton[i].length; j++) {
+                            if (penonton[i][j] == null) {
+                                System.out.print("***");
+                            } else {
+                                System.out.print(penonton[i][j]);
+                            }
+                            if (j < penonton[i].length -1) {
+                                System.out.print(", ");
+                            }
+                        }
+                        System.out.println();
                     }
                     System.out.println("======================================================");
                     System.out.println();
