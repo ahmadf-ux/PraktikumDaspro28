@@ -38,5 +38,6 @@ public class Kafe28 {
         System.out.print("Masukkan jam kunjung 0-23: ");
         int waktu = fauzi.nextInt();
         menu(nama, isMember, waktu);
+        fauzi.close();
     }
 }
