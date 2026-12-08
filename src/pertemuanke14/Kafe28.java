@@ -30,7 +30,6 @@ public class Kafe28 {
 
         System.out.print("Masukkan nama pelanggan: ");
         String nama = fauzi.nextLine();
-        fauzi.nextLine();
 
         System.out.print("Apakah member (y/n)?: ");
         String statusMember = fauzi.nextLine();
