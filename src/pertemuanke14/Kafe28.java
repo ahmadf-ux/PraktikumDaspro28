@@ -2,12 +2,15 @@ package pertemuanke14;
 import java.util.Scanner;
 public class Kafe28 {
 
-    public static void menu(String namaPelanggan, boolean isMember) {
+    public static void menu(String namaPelanggan, boolean isMember) { //, int jamKunjung) {
         System.out.println("Selamat datang, " + namaPelanggan + "!");
 
         if (isMember) {
             System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!");
         }
+        // if (jamKunjung>= 14 && jamKunjung <= 16) {
+        //     System.out.println("Happy Hour! Diskon 20% untuk semua minuman");
+        // }
         
         System.out.println("===== MENU RESTO KAFE =====");
         System.out.println("1. Kopi Hitam - Rp 15,000");
@@ -22,8 +25,21 @@ public class Kafe28 {
 
     public static void main(String[] args) {
         Scanner fauzi = new Scanner(System.in);
-        menu("Andi", true);
-        System.out.print("Berapa banyak menu yang ingin anda pesan: ");
+
+        System.out.print("Masukkan nama pelanggan: ");
+        String nama = fauzi.nextLine();
+
+        System.out.print("Apakah member (y/n)?: ");
+        String statusMember = fauzi.nextLine();
+        boolean isMember = statusMember.equalsIgnoreCase("y");
+
+        System.out.print("Masukkan kode promo: ");
+        String kodePromo = fauzi.nextLine();
+        // System.out.print("Masukkan jam kunjung 0-23: ");
+        // int waktu = fauzi.nextInt();
+        menu(nama, isMember);//waktu);
+
+        System.out.print("Banyak jenis menu yang ingin anda pesan: ");
         int banyakMenu = fauzi.nextInt();
 
         int totalKeseluruhan = 0;
@@ -46,11 +62,27 @@ public class Kafe28 {
         System.out.println("Total keseluruhan biaya: Rp" + totalKeseluruhan);
         fauzi.close();
     }
-    
+
     public static int hitungTotalHarga28( int pilihanMenu, int banyakItem){
         int[] hargaItems = {15000, 20000, 22000, 12000, 10000, 18000};
 
         int hargaTotal = hargaItems [pilihanMenu - 1] * banyakItem;
         return hargaTotal;
+    }
+    public static double hitungDiskon (int totalKeseluruhan, String kodePromo, boolean isMember){
+        int diskon = 0;
+
+    if (kodePromo.equals("DISKON50")) {
+        diskon += (totalKeseluruhan * 50) / 100;
+    } else if (kodePromo.equals("DISKON30")) {
+        diskon += (totalKeseluruhan * 30) / 100;
+    } else {
+        System.out.println("Kode promo invalid");
+    }
+
+    if (isMember) {
+        diskon += (totalKeseluruhan * 10) / 100;
+    }
+        return diskon;
     }
 }
