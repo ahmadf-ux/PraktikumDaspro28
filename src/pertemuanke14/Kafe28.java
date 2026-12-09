@@ -1,7 +1,5 @@
 package pertemuanke14;
-
 import java.util.Scanner;
-
 public class Kafe28 {
 
     public static void menu(String namaPelanggan, boolean isMember) {
@@ -20,23 +18,35 @@ public class Kafe28 {
         System.out.println("6. Mie Goreng - Rp 18,000");
         System.out.println("===========================");
         System.out.println("Silahkan pilih menu yang anda inginkan.");
-
     }
 
     public static void main(String[] args) {
         Scanner fauzi = new Scanner(System.in);
         menu("Andi", true);
+        System.out.print("Berapa banyak menu yang ingin anda pesan: ");
+        int banyakMenu = fauzi.nextInt();
 
-        System.out.print("\nMasukkan nomor menu yang ingin anda pesan: ");
-        int pilihanMenu = fauzi.nextInt();
-        System.out.print("\nMasukkan jumlah item yang ingin dipesan: ");
-        int banyakItem = fauzi.nextInt();
+        int totalKeseluruhan = 0;
+        for (int i = 0; i < banyakMenu; i++) {
+            int pilihanMenu;
+           do {
+            System.out.print("\nMasukkan nomor menu ke-" +(i+1)+ " yang ingin anda pesan: ");
+            pilihanMenu = fauzi.nextInt();
+            if (pilihanMenu < 1 || pilihanMenu > 6) {
+                System.out.println("Menu tidak tersedia!");
+            }
+           } while (pilihanMenu < 1 || pilihanMenu > 6);
+            System.out.print("\nMasukkan jumlah item yang ingin dipesan: ");
+            int banyakItem = fauzi.nextInt();
 
-        int totalBayar = hitungTotalHarga28(pilihanMenu, banyakItem);
-
-        System.out.println("Total harga untuk pesanan Anda: Rp" + totalBayar);
+            int totalBayar = hitungTotalHarga28(pilihanMenu, banyakItem);
+            System.out.println("Total harga untuk pesanan Anda: Rp" + totalBayar);  
+            totalKeseluruhan+= totalBayar;
+        }
+        System.out.println("Total keseluruhan biaya: Rp" + totalKeseluruhan);
         fauzi.close();
     }
+    
     public static int hitungTotalHarga28( int pilihanMenu, int banyakItem){
         int[] hargaItems = {15000, 20000, 22000, 12000, 10000, 18000};
 
