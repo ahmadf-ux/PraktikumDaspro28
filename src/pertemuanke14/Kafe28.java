@@ -8,9 +8,6 @@ public class Kafe28 {
         if (isMember) {
             System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!");
         }
-        // if (jamKunjung>= 14 && jamKunjung <= 16) {
-        //     System.out.println("Happy Hour! Diskon 20% untuk semua minuman");
-        // }
         
         System.out.println("===== MENU RESTO KAFE =====");
         System.out.println("1. Kopi Hitam - Rp 15,000");
@@ -25,20 +22,15 @@ public class Kafe28 {
 
     public static void main(String[] args) {
         Scanner fauzi = new Scanner(System.in);
-
+        
         System.out.print("Masukkan nama pelanggan: ");
         String nama = fauzi.nextLine();
-
+        
         System.out.print("Apakah member (y/n)?: ");
         String statusMember = fauzi.nextLine();
         boolean isMember = statusMember.equalsIgnoreCase("y");
-
-        System.out.print("Masukkan kode promo: ");
-        String kodePromo = fauzi.nextLine();
-        // System.out.print("Masukkan jam kunjung 0-23: ");
-        // int waktu = fauzi.nextInt();
-        menu(nama, isMember);//waktu);
-
+        menu(nama, isMember);
+        
         System.out.print("Banyak jenis menu yang ingin anda pesan: ");
         int banyakMenu = fauzi.nextInt();
 
@@ -59,7 +51,15 @@ public class Kafe28 {
             System.out.println("Total harga untuk pesanan Anda: Rp" + totalBayar);  
             totalKeseluruhan+= totalBayar;
         }
+        fauzi.nextLine();
+        System.out.print("Masukkan kode promo: ");
+        String kodePromo = fauzi.nextLine();
+
+        int diskon = hitungDiskon(totalKeseluruhan, kodePromo, isMember);
+        int totalAkhir = totalKeseluruhan - diskon;
         System.out.println("Total keseluruhan biaya: Rp" + totalKeseluruhan);
+        System.out.println("Besar diskon: Rp" + diskon);
+        System.out.println("Total yang harus dibayar: Rp" + totalAkhir);
         fauzi.close();
     }
 
@@ -69,7 +69,7 @@ public class Kafe28 {
         int hargaTotal = hargaItems [pilihanMenu - 1] * banyakItem;
         return hargaTotal;
     }
-    public static double hitungDiskon (int totalKeseluruhan, String kodePromo, boolean isMember){
+    public static int  hitungDiskon (int totalKeseluruhan, String kodePromo, boolean isMember){
         int diskon = 0;
 
     if (kodePromo.equals("DISKON50")) {
