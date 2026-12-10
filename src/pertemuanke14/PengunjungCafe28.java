@@ -9,7 +9,8 @@ public class PengunjungCafe28 {
     }
 
     public static void main(String[] args) {
-        daftarPengunjung("AndiD");
-        daftarPengunjung("Doni", "Eti", "Fahmi", "Galih");
+        String tamu [] = {"Ali", "Budi", "Citra"};
+        daftarPengunjung(tamu);
+        // daftarPengunjung("Doni", "Eti", "Fahmi", "Galih");
     }
 }
