@@ -25,8 +25,8 @@ public class HitungBalok28 {
         int luas = panjang * lebar;
         return  luas;
     }
-    static int hitungVolume(int panjang, int lebar, int tinggi){
-        int volume = panjang * lebar * tinggi;
+    static int hitungVolume(int tinggi, int a, int b){
+        int volume = hitungLuas(a, b) * tinggi;
         return volume;
     }
 }
